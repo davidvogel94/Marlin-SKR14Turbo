@@ -173,7 +173,7 @@
 #define Z_DRIVER_TYPE  TMC2208
 //#define X2_DRIVER_TYPE A4988
 //#define Y2_DRIVER_TYPE A4988
-//#define Z2_DRIVER_TYPE A4988
+#define Z2_DRIVER_TYPE TMC2208  // Second Z motor on the E1 driver socket
 //#define Z3_DRIVER_TYPE A4988
 //#define Z4_DRIVER_TYPE A4988
 //#define I_DRIVER_TYPE  A4988
@@ -1392,7 +1392,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 424.9 }
+#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 462.69 }  // E calibrated on this Sprite Pro (from the previous 2.1.1 build)
 
 /**
  * Enable support for M92. Disable to save at least ~530 bytes of flash.
@@ -1507,7 +1507,7 @@
  * The probe replaces the Z-MIN endstop and is used for Z homing.
  * (Automatically enables USE_PROBE_FOR_Z_HOMING.)
  */
-#define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN
+//#define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN  // CR Touch is on the 5-pin BLTouch header (P0_10), not Z-STOP
 
 // Force the use of the probe for Z-axis homing
 #define USE_PROBE_FOR_Z_HOMING
@@ -1763,7 +1763,7 @@
  *     |    [-]    |
  *     O-- FRONT --+
  */
-#define NOZZLE_TO_PROBE_OFFSET { -31.8, -40.5, 0 } // (mm) X, Y, Z distance from Nozzle tip to Probe trigger-point
+#define NOZZLE_TO_PROBE_OFFSET { -31.8, -40.5, -4.4 } // (mm) X, Y, Z distance from Nozzle tip to Probe trigger-point
 
 // Enable and set to use a specific tool for probing. Disable to allow any tool.
 #define PROBING_TOOL 0
@@ -2004,15 +2004,15 @@
 // @section geometry
 
 // The size of the printable area
-#define X_BED_SIZE 220
-#define Y_BED_SIZE 220
+#define X_BED_SIZE 235
+#define Y_BED_SIZE 220  // Plate is 235, but the nozzle only reaches the front 220 mm
 
 // Travel limits (linear=mm, rotational=°) after homing, corresponding to endstop positions.
-#define X_MIN_POS 0    // TODO measure (see README_ENDER3V2.md)
-#define Y_MIN_POS 0    // TODO measure (see README_ENDER3V2.md) - likely negative due to rail mount
+#define X_MIN_POS 0    // Measured: nozzle at X0 is over the bed left edge
+#define Y_MIN_POS -20  // Measured: Y endstop is 20 mm in front of the bed front edge
 #define Z_MIN_POS 0
-#define X_MAX_POS X_BED_SIZE // TODO measure reachable max
-#define Y_MAX_POS Y_BED_SIZE // TODO measure reachable max
+#define X_MAX_POS 235  // Measured: right bed edge = end of X travel
+#define Y_MAX_POS 200  // Measured: end of safe Y travel (skips between 200 and 210; back ~35 mm of bed unreachable due to rail/Sprite offset)
 #define Z_MAX_POS 250
 //#define I_MIN_POS 0
 //#define I_MAX_POS 50
